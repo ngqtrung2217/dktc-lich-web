@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lịch học HK 20262 — Phương án A / B / C / D</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f5f6f8; color: #191919; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  @media (prefers-color-scheme: dark) { body { background: #111111; color: #efefef; } }
+  :root[data-theme="dark"] body { background: #111111; color: #efefef; }
+  :root[data-theme="light"] body { background: #f5f6f8; color: #191919; }
+
+  .viz-root {
+    color-scheme: light;
+    --surface-1: #ffffff;
+    --surface-2: #f5f6f8;
+    --text-primary: #191919;
+    --text-secondary: #666666;
+    --border: #e2e5e9;
+    --grid-line: #eceff2;
+    --muted: #8a8f98;
+    --critical: #dc3c3d;
+    --warn-bg: #fff6e5;
+    --warn-border: #f0b24a;
+    --info-bg: #eef4fd;
+    --info-border: #9cc2ef;
+    --series-1: #257de0;
+    --series-2: #f47230;
+    --series-3: #00b894;
+    --series-4: #f2a600;
+    --series-5: #ee7fac;
+    --series-6: #008a17;
+    --series-7: #6a4ce2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --surface-1: #191919;
+      --surface-2: #222222;
+      --text-primary: #efefef;
+      --text-secondary: #9c9c9c;
+      --border: #333333;
+      --grid-line: #2a2a2a;
+      --muted: #8a8a8a;
+      --warn-bg: #2b2214;
+      --warn-border: #8a6a30;
+      --info-bg: #16222f;
+      --info-border: #2f5580;
+      --series-1: #338ced;
+      --series-2: #e76624;
+      --series-3: #00a888;
+      --series-4: #d28e05;
+      --series-5: #e24d8b;
+      --series-6: #0aac23;
+      --series-7: #9887ef;
+    }
+  }
+  :root[data-theme="dark"] .viz-root {
+    color-scheme: dark;
+    --surface-1: #191919;
+    --surface-2: #222222;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --border: #333333;
+    --grid-line: #2a2a2a;
+    --muted: #8a8a8a;
+    --warn-bg: #2b2214;
+    --warn-border: #8a6a30;
+    --info-bg: #16222f;
+    --info-border: #2f5580;
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-3: #00a888;
+    --series-4: #d28e05;
+    --series-5: #e24d8b;
+    --series-6: #0aac23;
+    --series-7: #9887ef;
+  }
+
+  .page { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; }
+  header.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+  h1 { font-size: 22px; margin: 0 0 4px; color: var(--text-primary); }
+  .sub { color: var(--text-secondary); font-size: 13px; margin: 0; }
+  .meta { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .theme-btn { border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); border-radius: 8px; padding: 6px 10px; cursor: pointer; font: 600 12.5px system-ui, sans-serif; }
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; color: var(--text-primary); }
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 14px 0; }
+  .summary-grid .card { padding: 12px 14px; }
+  .sum-title { font-weight: 700; font-size: 13px; margin-bottom: 3px; }
+  .sum-text { font-size: 12.5px; color: var(--text-secondary); }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; border: 1px solid var(--border); }
+  .pill.ok { color: #0a6b1a; border-color: #9fd3a8; background: #eaf7ec; }
+  .pill.warn { color: #7a4d00; border-color: #e6c27a; background: #fff6e0; }
+  .pill.bad { color: #9b1c1d; border-color: #efb0b0; background: #fdecec; }
+  :root[data-theme="dark"] .pill.ok, :root:not([data-theme="light"]) .pill.ok { }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .pill.ok { color: #7ee18d; background: #12291a; border-color: #28663a; }
+    :root:where(:not([data-theme="light"])) .pill.warn { color: #f3c56b; background: #2c2210; border-color: #6d5520; }
+    :root:where(:not([data-theme="light"])) .pill.bad { color: #f19a9a; background: #2d1414; border-color: #6c2a2a; }
+  }
+  :root[data-theme="dark"] .pill.ok { color: #7ee18d; background: #12291a; border-color: #28663a; }
+  :root[data-theme="dark"] .pill.warn { color: #f3c56b; background: #2c2210; border-color: #6d5520; }
+  :root[data-theme="dark"] .pill.bad { color: #f19a9a; background: #2d1414; border-color: #6c2a2a; }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 12px; }
+  .tab { border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); border-radius: 9px; padding: 8px 13px; font: 600 13px system-ui, sans-serif; cursor: pointer; }
+  .tab[aria-selected="true"] { border-color: #0f766e; background: #e7f4f2; color: #0b514c; }
+  :root[data-theme="dark"] .tab[aria-selected="true"] { background: #12312e; color: #9adbd2; border-color: #2a7a71; }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .tab[aria-selected="true"] { background: #12312e; color: #9adbd2; border-color: #2a7a71; }
+  }
+  .tab .t-sub { display: block; font-weight: 400; font-size: 11px; color: var(--text-secondary); }
+
+  .panel h2 { font-size: 17px; margin: 0 0 4px; }
+  .panel .desc { color: var(--text-secondary); font-size: 12.5px; margin: 0 0 10px; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 10px 0 12px; }
+  .stat { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: var(--surface-1); }
+  .stat .label { font-size: 11.5px; color: var(--text-secondary); }
+  .stat .value { font-size: 18px; font-weight: 800; color: var(--text-primary); margin-top: 2px; }
+  .stat .subv { font-size: 11.5px; color: var(--muted); }
+
+  .notes { margin: 8px 0 12px; padding: 10px 12px; border-radius: 10px; background: var(--info-bg); border: 1px solid var(--info-border); font-size: 12.5px; }
+  .notes.warn { background: var(--warn-bg); border-color: var(--warn-border); }
+  .notes ul { margin: 4px 0 0 18px; padding: 0; }
+  .notes li { margin: 2px 0; }
+
+  .timetable { margin-top: 10px; }
+  .grid-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-1); }
+  .grid { display: grid; grid-template-columns: 58px repeat(7, minmax(112px, 1fr)); min-width: 860px; }
+  .corner, .day-head { padding: 8px 6px; font-weight: 700; font-size: 12.5px; text-align: center; border-bottom: 1px solid var(--border); color: var(--text-primary); background: var(--surface-1); position: sticky; top: 0; z-index: 3; }
+  .day-head.used { color: #0b514c; }
+  :root[data-theme="dark"] .day-head.used { color: #9adbd2; }
+  .day-head .cnt { display: block; font-weight: 400; font-size: 10.5px; color: var(--text-secondary); }
+  .time-col, .day-col { position: relative; height: 576px; }
+  .time-col { border-right: 1px solid var(--border); }
+  .day-col { border-right: 1px solid var(--border); background-image: linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px); background-size: 100% 48px; }
+  .day-col:last-child { border-right: none; }
+  .day-col.used { background-color: color-mix(in srgb, #0f766e 4%, var(--surface-1)); }
+  .hour-label { position: absolute; left: 0; right: 6px; text-align: right; font-size: 10.5px; color: var(--muted); transform: translateY(-6px); }
+  .ev {
+    position: absolute; left: 3px; right: 3px; border-radius: 6px; padding: 3px 5px 3px 7px;
+    border-left: 4px solid var(--ev-color);
+    background: color-mix(in srgb, var(--ev-color) 16%, var(--surface-1));
+    color: var(--text-primary); overflow: hidden; cursor: default;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--ev-color) 35%, transparent);
+    font-size: 11px; line-height: 1.25; outline-offset: 2px;
+  }
+  .ev:focus-visible { outline: 2px solid var(--text-primary); }
+  .ev.warn645 { border: 1.5px solid var(--critical); border-left: 4px solid var(--critical); }
+  .ev .code { font-weight: 800; font-size: 11.5px; }
+  .ev .room { color: var(--text-secondary); display: inline-block; margin-left: 4px; font-size: 10.5px; }
+  .ev .meta { display: block; color: var(--text-secondary); font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ev .warn-badge { display: inline-block; margin-top: 1px; font-size: 9.5px; font-weight: 800; color: var(--critical); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 10px 0 4px; font-size: 12px; color: var(--text-primary); }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: 0 0 auto; }
+
+  table.classes { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 12.5px; }
+  table.classes th { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); color: var(--text-secondary); font-size: 11.5px; white-space: nowrap; }
+  table.classes td { padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  table.classes tr:last-child td { border-bottom: none; }
+  .schline { margin-bottom: 2px; white-space: nowrap; }
+  .wk { color: var(--text-secondary); font-size: 11px; }
+  .wnote { color: var(--critical); font-size: 11px; font-weight: 700; }
+
+  .tooltip { position: fixed; z-index: 50; max-width: 320px; background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.22); padding: 9px 11px; font-size: 12px; line-height: 1.4; display: none; pointer-events: none; }
+  .tooltip .tt-title { font-weight: 800; margin-bottom: 2px; }
+  .tooltip .tt-row { color: var(--text-secondary); }
+  .pending { padding: 18px; }
+  .pending .big { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+  footer.foot { margin-top: 18px; font-size: 12px; color: var(--text-secondary); }
+  footer.foot code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="viz-root" id="app">
+  <div class="page">
+    <header class="top">
+      <div>
+        <h1>Lịch học HK 20262 — Phương án A / B / C / D</h1>
+        <p class="sub"><b>A</b> = lịch đẹp + GV đánh giá cao (18 TC) · <b>B</b> = 3 ngày, không có 06:45 (18 TC) · <b>C</b> = không KTCT, chọn IT2022 (hoặc IT3090) (19 TC) · <b>D</b> = A + thêm IT3090, không bỏ môn nào (21 TC) · <b>tất cả đúng 3 ngày</b>, chỉ lớp CT Chuẩn.</p>
+        <p class="meta" id="meta"></p>
+      </div>
+      <button class="theme-btn" id="themeBtn" type="button">Đổi nền sáng/tối</button>
+    </header>
+
+    <section class="summary-grid" id="summary"></section>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Các trường hợp lịch học"></nav>
+    <main class="card panel" id="panel" role="tabpanel"></main>
+    <footer class="foot">
+      Nguồn: danh sách live ĐKTC kỳ 20262 (18 học phần / 497 lớp, kiểm tra 23/12) + TKB dự kiến 04.12.2026 cho IT2022/IT3090 và lớp LT đi kèm SSH1121 CT Chuẩn. Thể chất chưa xếp, đăng ký sau. Màu chỉ để phân biệt học phần — mỗi khối đều có nhãn mã môn + bảng lớp đầy đủ bên dưới.
+    </footer>
+  </div>
+</div>
+<div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
+
+<script id="data" type="application/json">{"generatedAt": "24/12/2026 01:02", "semester": "20262", "scenarios": [{"id": "A", "title": "Phương án A — Lịch đẹp, 1 buổi 06:45, GV đánh giá cao — 3 ngày liền T3–T5, 18 TC", "short": "A — Lịch đẹp + GV cao (18 TC)", "status": "ok", "days": ["T3", "T4", "T5"], "dayNums": [3, 4, 5], "consecutive": true, "c645": 1, "maxGap": 75, "totalGap": 240, "spanMinutes": 1460, "credits": 18, "classes": [{"code": "IT3040", "courseName": "Kỹ thuật lập trình", "classId": "178809", "type": "LT+BT", "notes": "Khoa học máy tính-K70S", "credit": 2, "slot": 2, "sessions": [{"day": 4, "dayName": "T4", "start": "08:25", "end": "10:05", "place": "D9-101", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}]}, {"code": "IT3040", "courseName": "Kỹ thuật lập trình", "classId": "774613", "type": "TN", "notes": "IT3040-CT Chuẩn K70-N01", "credit": 2, "slot": 2, "sessions": [{"day": 5, "dayName": "T5", "start": "12:30", "end": "15:00", "place": "B1-204", "weeks": [30, 33, 35, 37, 39], "weeksText": "30, 33, 35, 37, 39"}]}, {"code": "IT3070", "courseName": "NGUYÊN LÝ HỆ ĐIỀU HÀNH", "classId": "178811", "type": "LT+BT", "notes": "Khoa học máy tính-K70S", "credit": 3, "slot": 3, "sessions": [{"day": 3, "dayName": "T3", "start": "10:15", "end": "11:45", "place": "D9-101", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"day": 5, "dayName": "T5", "start": "10:15", "end": "11:45", "place": "D9-301", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}]}, {"code": "IT3080", "courseName": "MẠNG MÁY TÍNH", "classId": "178827", "type": "LT+BT", "notes": "Kỹ thuật máy tính-K70C", "credit": 3, "slot": 4, "sessions": [{"day": 3, "dayName": "T3", "start": "12:30", "end": "14:55", "place": "D9-105", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}]}, {"code": "IT3080", "courseName": "MẠNG MÁY TÍNH", "classId": "774633", "type": "TN", "notes": "IT3080-CT chuẩn-N08", "credit": 3, "slot": 4, "sessions": [{"day": 4, "dayName": "T4", "start": "12:30", "end": "15:00", "place": "B1-405", "weeks": [30, 33, 35, 37, 39], "weeksText": "30, 33, 35, 37, 39"}]}, {"code": "IT3170", "courseName": "Thuật toán ứng dụng", "classId": "178806", "type": "LT+BT", "notes": "KH máy tính - KT máy tính-K70S", "credit": 2, "slot": 1, "sessions": [{"day": 4, "dayName": "T4", "start": "10:15", "end": "11:45", "place": "D9-101", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}]}, {"code": "IT3170", "courseName": "Thuật toán ứng dụng", "classId": "774654", "type": "TN", "notes": "IT3170-CT Chuẩn K70-N05", "credit": 2, "slot": 1, "sessions": [{"day": 4, "dayName": "T4", "start": "12:30", "end": "15:00", "place": "B1-208", "weeks": [29, 31, 34, 36, 38], "weeksText": "29, 31, 34, 36, 38"}]}, {"code": "IT2030", "courseName": "Technical Writing and Presentation", "classId": "178829", "type": "LT+BT", "notes": "Kỹ thuật máy tính-K70S", "credit": 3, "slot": 5, "sessions": [{"day": 3, "dayName": "T3", "start": "06:45", "end": "10:05", "place": "D9-402", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}]}, {"code": "SSH1121", "courseName": "Kinh tế chính trị Mác - Lênin", "classId": "180735", "type": "BT", "notes": "Khối kiến thức LLCT-K69C", "credit": 2, "slot": 7, "sessions": [{"day": 3, "dayName": "T3", "start": "15:05", "end": "17:30", "place": "D9-201", "weeks": [25, 27, 29, 31, 34, 36, 38, 40], "weeksText": "25, 27, 29, 31, 34, 36, 38, 40"}, {"day": 3, "dayName": "T3", "start": "15:05", "end": "17:30", "place": "D9-201", "weeks": [22, 26, 28, 30, 33, 35, 37, 39], "weeksText": "22, 26, 28, 30, 33, 35, 37, 39"}]}, {"code": "PE1025", "courseName": "Pickleball", "classId": "773888", "type": "LT+BT", "notes": "Pickleball-Lớp 19S", "credit": 1, "slot": 6, "sessions": [{"day": 5, "dayName": "T5", "start": "08:00", "end": "09:00", "place": "sanPic1", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}]}, {"code": "EM1010", "courseName": "Quản trị học đại cương", "classId": "180639", "type": "LT+BT", "notes": "(Blend)-Bổ trợ-K69C", "credit": 2, "slot": 1, "sessions": [{"day": 5, "dayName": "T5", "start": "12:30", "end": "14:55", "place": "TC-401", "weeks": [25, 27, 29, 31, 34, 36, 38, 40], "weeksText": "25, 27, 29, 31, 34, 36, 38, 40"}]}], "sessions": [{"code": "IT3040", "courseName": "Kỹ thuật lập trình", "classId": "178809", "type": "LT+BT", "notes": "Khoa học máy tính-K70S", "credit": 2, "slot": 2, "day": 4, "dayName": "T4", "start": "08:25", "end": "10:05", "startMin": 505, "endMin": 605, "place": "D9-101", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "IT3040", "courseName": "Kỹ thuật lập trình", "classId": "774613", "type": "TN", "notes": "IT3040-CT Chuẩn K70-N01", "credit": 2, "slot": 2, "day": 5, "dayName": "T5", "start": "12:30", "end": "15:00", "startMin": 750, "endMin": 900, "place": "B1-204", "weeks": [30, 33, 35, 37, 39], "weeksText": "30, 33, 35, 37, 39"}, {"code": "IT3070", "courseName": "NGUYÊN LÝ HỆ ĐIỀU HÀNH", "classId": "178811", "type": "LT+BT", "notes": "Khoa học máy tính-K70S", "credit": 3, "slot": 3, "day": 3, "dayName": "T3", "start": "10:15", "end": "11:45", "startMin": 615, "endMin": 705, "place": "D9-101", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "IT3070", "courseName": "NGUYÊN LÝ HỆ ĐIỀU HÀNH", "classId": "178811", "type": "LT+BT", "notes": "Khoa học máy tính-K70S", "credit": 3, "slot": 3, "day": 5, "dayName": "T5", "start": "10:15", "end": "11:45", "startMin": 615, "endMin": 705, "place": "D9-301", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "IT3080", "courseName": "MẠNG MÁY TÍNH", "classId": "178827", "type": "LT+BT", "notes": "Kỹ thuật máy tính-K70C", "credit": 3, "slot": 4, "day": 3, "dayName": "T3", "start": "12:30", "end": "14:55", "startMin": 750, "endMin": 895, "place": "D9-105", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "IT3080", "courseName": "MẠNG MÁY TÍNH", "classId": "774633", "type": "TN", "notes": "IT3080-CT chuẩn-N08", "credit": 3, "slot": 4, "day": 4, "dayName": "T4", "start": "12:30", "end": "15:00", "startMin": 750, "endMin": 900, "place": "B1-405", "weeks": [30, 33, 35, 37, 39], "weeksText": "30, 33, 35, 37, 39"}, {"code": "IT3170", "courseName": "Thuật toán ứng dụng", "classId": "178806", "type": "LT+BT", "notes": "KH máy tính - KT máy tính-K70S", "credit": 2, "slot": 1, "day": 4, "dayName": "T4", "start": "10:15", "end": "11:45", "startMin": 615, "endMin": 705, "place": "D9-101", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "IT3170", "courseName": "Thuật toán ứng dụng", "classId": "774654", "type": "TN", "notes": "IT3170-CT Chuẩn K70-N05", "credit": 2, "slot": 1, "day": 4, "dayName": "T4", "start": "12:30", "end": "15:00", "startMin": 750, "endMin": 900, "place": "B1-208", "weeks": [29, 31, 34, 36, 38], "weeksText": "29, 31, 34, 36, 38"}, {"code": "IT2030", "courseName": "Technical Writing and Presentation", "classId": "178829", "type": "LT+BT", "notes": "Kỹ thuật máy tính-K70S", "credit": 3, "slot": 5, "day": 3, "dayName": "T3", "start": "06:45", "end": "10:05", "startMin": 405, "endMin": 605, "place": "D9-402", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "SSH1121", "courseName": "Kinh tế chính trị Mác - Lênin", "classId": "180735", "type": "BT", "notes": "Khối kiến thức LLCT-K69C", "credit": 2, "slot": 7, "day": 3, "dayName": "T3", "start": "15:05", "end": "17:30", "startMin": 905, "endMin": 1050, "place": "D9-201", "weeks": [25, 27, 29, 31, 34, 36, 38, 40], "weeksText": "25, 27, 29, 31, 34, 36, 38, 40"}, {"code": "SSH1121", "courseName": "Kinh tế chính trị Mác - Lênin", "classId": "180735", "type": "BT", "notes": "Khối kiến thức LLCT-K69C", "credit": 2, "slot": 7, "day": 3, "dayName": "T3", "start": "15:05", "end": "17:30", "startMin": 905, "endMin": 1050, "place": "D9-201", "weeks": [22, 26, 28, 30, 33, 35, 37, 39], "weeksText": "22, 26, 28, 30, 33, 35, 37, 39"}, {"code": "PE1025", "courseName": "Pickleball", "classId": "773888", "type": "LT+BT", "notes": "Pickleball-Lớp 19S", "credit": 1, "slot": 6, "day": 5, "dayName": "T5", "start": "08:00", "end": "09:00", "startMin": 480, "endMin": 540, "place": "sanPic1", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "EM1010", "courseName": "Quản trị học đại cương", "classId": "180639", "type": "LT+BT", "notes": "(Blend)-Bổ trợ-K69C", "credit": 2, "slot": 1, "day": 5, "dayName": "T5", "start": "12:30", "end": "14:55", "startMin": 750, "endMin": 895, "place": "TC-401", "weeks": [25, 27, 29, 31, 34, 36, 38, 40], "weeksText": "25, 27, 29, 31, 34, 36, 38, 40"}], "notes": ["Chỉ còn 1 buổi 06:45: IT2030 178829 (Lê Đức Trung 5.0★) T3 06:45–10:05.", "GV: IT3170 178806 Đinh Viết Sang 5.0★; IT2030 178829 Lê Đức Trung 5.0★; IT3070 178811 Ban Hà Bằng 3.0★; IT3040 178809 Vũ Đức Vượng 2.7★ (đổi từ 178808 Nguyễn Tiến Thành 4.1★ để bỏ buổi 06:45 ở IT3040); IT3080 178827 Nguyễn Thị Thu Giang chưa có review; EM1010 180639 (Nguyễn Thị Thanh Dần 5.0★); SSH1121 180735 (Ngô Quế Lân 5.0★); PE 773888 (pool Trần Huy Quang 5.0★).", "3 ngày liền T3–T4–T5, 18 TC, maxGap 75′ (T5: PE kết thúc 09:00 → IT3070 10:15), tổng nghỉ 240′.", "T3: IT2030 06:45–10:05 → IT3070 10:15–11:45 → IT3080 12:30–14:55 → SSH1121 15:05–17:30. T4: IT3040 08:25–10:05 → IT3170 10:15–11:45 → TN IT3080 774633 (tuần A 30,33,35,37,39) / TN IT3170 774654 (tuần B 29,31,34,36,38) 12:30–15:00. T5: PE 773888 08:00–09:00 → (nghỉ 75′) → IT3070 10:15–11:45 → EM1010 180639 (tuần B 25,27,29,31,34,36,38,40) / TN IT3040 774613 (tuần A 30,33,35,37,39) 12:30. Các tuần 22,26,28 T5 chỉ có PE + IT3070.", "Tất cả lớp live status 8, còn chỗ. Nếu muốn giữ Nguyễn Tiến Thành 178808 4.1★ thì phải quay lại 2 buổi 06:45 (bản cũ) hoặc gap tăng lên 210′.", "SSH1121 CT Chuẩn: API ĐKTC chỉ trả lớp BT (classId đăng ký); lớp LT tương ứng nằm ở relatedClassId và học tuần xen kẽ cùng giờ/phòng — lịch đã tính cả hai (BT 180735 ↔ LT 180734).", "Tất cả lớp đều có Mã_QL = CT Chuẩn trong TKB dự kiến 04.12.2026 (không xét Khóa; một số lớp ghi chú “Kỹ thuật máy tính-K70C/K70S” vẫn là CT Chuẩn).", "Độ nghỉ giữa buổi được tính theo TUẦN THỰC TẾ: TN chỉ học vài tuần nên tuần nào TN không học thì không tính buổi TN; đã kiểm tra mọi tuần (kể cả tuần chỉ có 1–2 buổi) — mọi buổi trong tuần cách nhau tối thiểu 10′ và khoảng chờ lớn nhất trong mọi tuần là 75′."]}, {"id": "B", "title": "Phương án B — 3 ngày, KHÔNG có 06:45 — 18 TC", "short": "B — 3 ngày, không 06:45 (18 TC)", "status": "ok", "days": ["T2", "T3", "T4"], "dayNums": [2, 3, 4], "consecutive": true, "c645": 0, "maxGap": 210, "totalGap": 345, "spanMinutes": 1610, "credits": 18, "classes": [{"code": "IT3040", "courseName": "Kỹ thuật lập trình", "classId": "178809", "type": "LT+BT", "notes": "Khoa học máy tính-K70S", "credit": 2, "slot": 2, "sessions": [{"day": 4, "dayName": "T4", "start": "08:25", "end": "10:05", "place": "D9-101", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}]}, {"code": "IT3040", "courseName": "Kỹ thuật lập trình", "classId": "774621", "type": "TN", "notes": "IT3040-CT Chuẩn K70-N09", "credit": 2, "slot": 2, "sessions": [{"day": 2, "dayName": "T2", "start": "09:15", "end": "11:45", "place": "B1-204", "weeks": [30, 33, 35, 37, 39], "weeksText": "30, 33, 35, 37, 39"}]}, {"code": "IT3070", "courseName": "NGUYÊN LÝ HỆ ĐIỀU HÀNH", "classId": "178826", "type": "LT+BT", "notes": "Kỹ thuật máy tính-K70C", "credit": 3, "slot": 3, "sessions": [{"day": 4, "dayName": "T4", "start": "14:10", "end": "17:30", "place": "D9-101", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}]}, {"code": "IT3080", "courseName": "MẠNG MÁY TÍNH", "classId": "178827", "type": "LT+BT", "notes": "Kỹ thuật máy tính-K70C", "credit": 3, "slot": 4, "sessions": [{"day": 3, "dayName": "T3", "start": "12:30", "end": "14:55", "place": "D9-105", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}]}, {"code": "IT3080", "courseName": "MẠNG MÁY TÍNH", "classId": "774631", "type": "TN", "notes": "IT3080-CT chuẩn-N06", "credit": 3, "slot": 4, "sessions": [{"day": 2, "dayName": "T2", "start": "12:30", "end": "15:00", "place": "B1-405", "weeks": [30, 33, 35, 37, 39], "weeksText": "30, 33, 35, 37, 39"}]}, {"code": "IT3170", "courseName": "Thuật toán ứng dụng", "classId": "178806", "type": "LT+BT", "notes": "KH máy tính - KT máy tính-K70S", "credit": 2, "slot": 1, "sessions": [{"day": 4, "dayName": "T4", "start": "10:15", "end": "11:45", "place": "D9-101", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}]}, {"code": "IT3170", "courseName": "Thuật toán ứng dụng", "classId": "774650", "type": "TN", "notes": "IT3170-CT Chuẩn K70-N01", "credit": 2, "slot": 1, "sessions": [{"day": 2, "dayName": "T2", "start": "12:30", "end": "15:00", "place": "B1-208", "weeks": [29, 31, 34, 36, 38], "weeksText": "29, 31, 34, 36, 38"}]}, {"code": "IT2030", "courseName": "Technical Writing and Presentation", "classId": "178823", "type": "LT+BT", "notes": "Khoa học máy tính-K70C", "credit": 3, "slot": 5, "sessions": [{"day": 2, "dayName": "T2", "start": "16:00", "end": "17:30", "place": "D9-403", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"day": 4, "dayName": "T4", "start": "12:30", "end": "14:00", "place": "D9-403", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}]}, {"code": "SSH1121", "courseName": "Kinh tế chính trị Mác - Lênin", "classId": "180735", "type": "BT", "notes": "Khối kiến thức LLCT-K69C", "credit": 2, "slot": 7, "sessions": [{"day": 3, "dayName": "T3", "start": "15:05", "end": "17:30", "place": "D9-201", "weeks": [25, 27, 29, 31, 34, 36, 38, 40], "weeksText": "25, 27, 29, 31, 34, 36, 38, 40"}, {"day": 3, "dayName": "T3", "start": "15:05", "end": "17:30", "place": "D9-201", "weeks": [22, 26, 28, 30, 33, 35, 37, 39], "weeksText": "22, 26, 28, 30, 33, 35, 37, 39"}]}, {"code": "PE1025", "courseName": "Pickleball", "classId": "773877", "type": "LT+BT", "notes": "Pickleball -Lớp 08S", "credit": 1, "slot": 6, "sessions": [{"day": 3, "dayName": "T3", "start": "08:00", "end": "09:00", "place": "sanPic1", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}]}, {"code": "EM1010", "courseName": "Quản trị học đại cương", "classId": "180632", "type": "LT+BT", "notes": "(Blend)-Bổ trợ-K69S", "credit": 2, "slot": 1, "sessions": [{"day": 3, "dayName": "T3", "start": "09:20", "end": "11:45", "place": "TC-501", "weeks": [22, 26, 28, 30, 33, 35, 37, 39], "weeksText": "22, 26, 28, 30, 33, 35, 37, 39"}]}], "sessions": [{"code": "IT3040", "courseName": "Kỹ thuật lập trình", "classId": "178809", "type": "LT+BT", "notes": "Khoa học máy tính-K70S", "credit": 2, "slot": 2, "day": 4, "dayName": "T4", "start": "08:25", "end": "10:05", "startMin": 505, "endMin": 605, "place": "D9-101", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "IT3040", "courseName": "Kỹ thuật lập trình", "classId": "774621", "type": "TN", "notes": "IT3040-CT Chuẩn K70-N09", "credit": 2, "slot": 2, "day": 2, "dayName": "T2", "start": "09:15", "end": "11:45", "startMin": 555, "endMin": 705, "place": "B1-204", "weeks": [30, 33, 35, 37, 39], "weeksText": "30, 33, 35, 37, 39"}, {"code": "IT3070", "courseName": "NGUYÊN LÝ HỆ ĐIỀU HÀNH", "classId": "178826", "type": "LT+BT", "notes": "Kỹ thuật máy tính-K70C", "credit": 3, "slot": 3, "day": 4, "dayName": "T4", "start": "14:10", "end": "17:30", "startMin": 850, "endMin": 1050, "place": "D9-101", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "IT3080", "courseName": "MẠNG MÁY TÍNH", "classId": "178827", "type": "LT+BT", "notes": "Kỹ thuật máy tính-K70C", "credit": 3, "slot": 4, "day": 3, "dayName": "T3", "start": "12:30", "end": "14:55", "startMin": 750, "endMin": 895, "place": "D9-105", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "IT3080", "courseName": "MẠNG MÁY TÍNH", "classId": "774631", "type": "TN", "notes": "IT3080-CT chuẩn-N06", "credit": 3, "slot": 4, "day": 2, "dayName": "T2", "start": "12:30", "end": "15:00", "startMin": 750, "endMin": 900, "place": "B1-405", "weeks": [30, 33, 35, 37, 39], "weeksText": "30, 33, 35, 37, 39"}, {"code": "IT3170", "courseName": "Thuật toán ứng dụng", "classId": "178806", "type": "LT+BT", "notes": "KH máy tính - KT máy tính-K70S", "credit": 2, "slot": 1, "day": 4, "dayName": "T4", "start": "10:15", "end": "11:45", "startMin": 615, "endMin": 705, "place": "D9-101", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "IT3170", "courseName": "Thuật toán ứng dụng", "classId": "774650", "type": "TN", "notes": "IT3170-CT Chuẩn K70-N01", "credit": 2, "slot": 1, "day": 2, "dayName": "T2", "start": "12:30", "end": "15:00", "startMin": 750, "endMin": 900, "place": "B1-208", "weeks": [29, 31, 34, 36, 38], "weeksText": "29, 31, 34, 36, 38"}, {"code": "IT2030", "courseName": "Technical Writing and Presentation", "classId": "178823", "type": "LT+BT", "notes": "Khoa học máy tính-K70C", "credit": 3, "slot": 5, "day": 2, "dayName": "T2", "start": "16:00", "end": "17:30", "startMin": 960, "endMin": 1050, "place": "D9-403", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "IT2030", "courseName": "Technical Writing and Presentation", "classId": "178823", "type": "LT+BT", "notes": "Khoa học máy tính-K70C", "credit": 3, "slot": 5, "day": 4, "dayName": "T4", "start": "12:30", "end": "14:00", "startMin": 750, "endMin": 840, "place": "D9-403", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "SSH1121", "courseName": "Kinh tế chính trị Mác - Lênin", "classId": "180735", "type": "BT", "notes": "Khối kiến thức LLCT-K69C", "credit": 2, "slot": 7, "day": 3, "dayName": "T3", "start": "15:05", "end": "17:30", "startMin": 905, "endMin": 1050, "place": "D9-201", "weeks": [25, 27, 29, 31, 34, 36, 38, 40], "weeksText": "25, 27, 29, 31, 34, 36, 38, 40"}, {"code": "SSH1121", "courseName": "Kinh tế chính trị Mác - Lênin", "classId": "180735", "type": "BT", "notes": "Khối kiến thức LLCT-K69C", "credit": 2, "slot": 7, "day": 3, "dayName": "T3", "start": "15:05", "end": "17:30", "startMin": 905, "endMin": 1050, "place": "D9-201", "weeks": [22, 26, 28, 30, 33, 35, 37, 39], "weeksText": "22, 26, 28, 30, 33, 35, 37, 39"}, {"code": "PE1025", "courseName": "Pickleball", "classId": "773877", "type": "LT+BT", "notes": "Pickleball -Lớp 08S", "credit": 1, "slot": 6, "day": 3, "dayName": "T3", "start": "08:00", "end": "09:00", "startMin": 480, "endMin": 540, "place": "sanPic1", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "EM1010", "courseName": "Quản trị học đại cương", "classId": "180632", "type": "LT+BT", "notes": "(Blend)-Bổ trợ-K69S", "credit": 2, "slot": 1, "day": 3, "dayName": "T3", "start": "09:20", "end": "11:45", "startMin": 560, "endMin": 705, "place": "TC-501", "weeks": [22, 26, 28, 30, 33, 35, 37, 39], "weeksText": "22, 26, 28, 30, 33, 35, 37, 39"}], "notes": ["Cùng bộ môn với A (core + SSH1121 + EM1010 + PE1025), nhưng KHÔNG có buổi nào bắt đầu 06:45.", "3 ngày liền T2–T3–T4, 18 TC, maxGap 210′ (T3 8 tuần không có EM: PE 08:00–09:00 → IT3080 12:30), tổng nghỉ 345′.", "Do né 06:45 nên IT3040 phải dùng 178809 Vũ Đức Vượng (2.7★) thay vì 178808 Nguyễn Tiến Thành (4.1★); IT2030 178823 chưa phân công.", "Các lớp live status 8, còn chỗ.", "SSH1121 CT Chuẩn: API ĐKTC chỉ trả lớp BT (classId đăng ký); lớp LT tương ứng nằm ở relatedClassId và học tuần xen kẽ cùng giờ/phòng — lịch đã tính cả hai (BT 180735 ↔ LT 180734).", "Tất cả lớp đều có Mã_QL = CT Chuẩn trong TKB dự kiến 04.12.2026 (không xét Khóa; một số lớp ghi chú “Kỹ thuật máy tính-K70C/K70S” vẫn là CT Chuẩn).", "Độ nghỉ giữa buổi được tính theo TUẦN THỰC TẾ: TN chỉ học vài tuần nên tuần nào TN không học thì không tính buổi TN; đã kiểm tra mọi tuần (kể cả tuần chỉ có 1–2 buổi) — mọi buổi trong tuần cách nhau tối thiểu 10′ và khoảng chờ lớn nhất trong mọi tuần là 210′."]}, {"id": "C", "title": "Phương án C — Không KTCT + IT2022 + GV đánh giá cao — 3 ngày liền T2–T4, 19 TC", "short": "C — Không KTCT + IT2022 (19 TC)", "status": "ok", "days": ["T2", "T3", "T4"], "dayNums": [2, 3, 4], "consecutive": true, "c645": 2, "maxGap": 255, "totalGap": 610, "spanMinutes": 1725, "credits": 19, "classes": [{"code": "IT3040", "courseName": "Kỹ thuật lập trình", "classId": "178808", "type": "LT+BT", "notes": "Khoa học máy tính-K70S", "credit": 2, "slot": 2, "sessions": [{"day": 4, "dayName": "T4", "start": "06:45", "end": "08:15", "place": "D9-101", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}]}, {"code": "IT3040", "courseName": "Kỹ thuật lập trình", "classId": "774621", "type": "TN", "notes": "IT3040-CT Chuẩn K70-N09", "credit": 2, "slot": 2, "sessions": [{"day": 2, "dayName": "T2", "start": "09:15", "end": "11:45", "place": "B1-204", "weeks": [30, 33, 35, 37, 39], "weeksText": "30, 33, 35, 37, 39"}]}, {"code": "IT3070", "courseName": "NGUYÊN LÝ HỆ ĐIỀU HÀNH", "classId": "178826", "type": "LT+BT", "notes": "Kỹ thuật máy tính-K70C", "credit": 3, "slot": 3, "sessions": [{"day": 4, "dayName": "T4", "start": "14:10", "end": "17:30", "place": "D9-101", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}]}, {"code": "IT3080", "courseName": "MẠNG MÁY TÍNH", "classId": "178827", "type": "LT+BT", "notes": "Kỹ thuật máy tính-K70C", "credit": 3, "slot": 4, "sessions": [{"day": 3, "dayName": "T3", "start": "12:30", "end": "14:55", "place": "D9-105", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}]}, {"code": "IT3080", "courseName": "MẠNG MÁY TÍNH", "classId": "774635", "type": "TN", "notes": "IT3080-CT chuẩn-N10", "credit": 3, "slot": 4, "sessions": [{"day": 2, "dayName": "T2", "start": "09:15", "end": "11:45", "place": "B1-405", "weeks": [31, 34, 36, 38, 40], "weeksText": "31, 34, 36, 38, 40"}]}, {"code": "IT3170", "courseName": "Thuật toán ứng dụng", "classId": "178806", "type": "LT+BT", "notes": "KH máy tính - KT máy tính-K70S", "credit": 2, "slot": 1, "sessions": [{"day": 4, "dayName": "T4", "start": "10:15", "end": "11:45", "place": "D9-101", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}]}, {"code": "IT3170", "courseName": "Thuật toán ứng dụng", "classId": "774650", "type": "TN", "notes": "IT3170-CT Chuẩn K70-N01", "credit": 2, "slot": 1, "sessions": [{"day": 2, "dayName": "T2", "start": "12:30", "end": "15:00", "place": "B1-208", "weeks": [29, 31, 34, 36, 38], "weeksText": "29, 31, 34, 36, 38"}]}, {"code": "IT2030", "courseName": "Technical Writing and Presentation", "classId": "178829", "type": "LT+BT", "notes": "Kỹ thuật máy tính-K70S", "credit": 3, "slot": 5, "sessions": [{"day": 3, "dayName": "T3", "start": "06:45", "end": "10:05", "place": "D9-402", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}]}, {"code": "IT2022", "courseName": "Thống kê ứng dụng và quy hoạch thực nghiệm", "classId": "178820", "type": "LT+BT", "notes": "Khoa học máy tính -K70C", "credit": 3, "slot": 7, "sessions": [{"day": 2, "dayName": "T2", "start": "16:00", "end": "17:30", "place": "D9-402", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"day": 4, "dayName": "T4", "start": "12:30", "end": "14:00", "place": "D9-402", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}]}, {"code": "PE1025", "courseName": "Pickleball", "classId": "773880", "type": "LT+BT", "notes": "Pickleball-Lớp 11C", "credit": 1, "slot": 6, "sessions": [{"day": 3, "dayName": "T3", "start": "15:30", "end": "16:30", "place": "sanPic1", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}]}, {"code": "EM1010", "courseName": "Quản trị học đại cương", "classId": "180634", "type": "LT+BT", "notes": "(Blend)-Bổ trợ-K69C", "credit": 2, "slot": 1, "sessions": [{"day": 2, "dayName": "T2", "start": "12:30", "end": "14:55", "place": "TC-301", "weeks": [22, 26, 28, 30, 33, 35, 37, 39], "weeksText": "22, 26, 28, 30, 33, 35, 37, 39"}]}], "sessions": [{"code": "IT3040", "courseName": "Kỹ thuật lập trình", "classId": "178808", "type": "LT+BT", "notes": "Khoa học máy tính-K70S", "credit": 2, "slot": 2, "day": 4, "dayName": "T4", "start": "06:45", "end": "08:15", "startMin": 405, "endMin": 495, "place": "D9-101", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "IT3040", "courseName": "Kỹ thuật lập trình", "classId": "774621", "type": "TN", "notes": "IT3040-CT Chuẩn K70-N09", "credit": 2, "slot": 2, "day": 2, "dayName": "T2", "start": "09:15", "end": "11:45", "startMin": 555, "endMin": 705, "place": "B1-204", "weeks": [30, 33, 35, 37, 39], "weeksText": "30, 33, 35, 37, 39"}, {"code": "IT3070", "courseName": "NGUYÊN LÝ HỆ ĐIỀU HÀNH", "classId": "178826", "type": "LT+BT", "notes": "Kỹ thuật máy tính-K70C", "credit": 3, "slot": 3, "day": 4, "dayName": "T4", "start": "14:10", "end": "17:30", "startMin": 850, "endMin": 1050, "place": "D9-101", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "IT3080", "courseName": "MẠNG MÁY TÍNH", "classId": "178827", "type": "LT+BT", "notes": "Kỹ thuật máy tính-K70C", "credit": 3, "slot": 4, "day": 3, "dayName": "T3", "start": "12:30", "end": "14:55", "startMin": 750, "endMin": 895, "place": "D9-105", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "IT3080", "courseName": "MẠNG MÁY TÍNH", "classId": "774635", "type": "TN", "notes": "IT3080-CT chuẩn-N10", "credit": 3, "slot": 4, "day": 2, "dayName": "T2", "start": "09:15", "end": "11:45", "startMin": 555, "endMin": 705, "place": "B1-405", "weeks": [31, 34, 36, 38, 40], "weeksText": "31, 34, 36, 38, 40"}, {"code": "IT3170", "courseName": "Thuật toán ứng dụng", "classId": "178806", "type": "LT+BT", "notes": "KH máy tính - KT máy tính-K70S", "credit": 2, "slot": 1, "day": 4, "dayName": "T4", "start": "10:15", "end": "11:45", "startMin": 615, "endMin": 705, "place": "D9-101", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "IT3170", "courseName": "Thuật toán ứng dụng", "classId": "774650", "type": "TN", "notes": "IT3170-CT Chuẩn K70-N01", "credit": 2, "slot": 1, "day": 2, "dayName": "T2", "start": "12:30", "end": "15:00", "startMin": 750, "endMin": 900, "place": "B1-208", "weeks": [29, 31, 34, 36, 38], "weeksText": "29, 31, 34, 36, 38"}, {"code": "IT2030", "courseName": "Technical Writing and Presentation", "classId": "178829", "type": "LT+BT", "notes": "Kỹ thuật máy tính-K70S", "credit": 3, "slot": 5, "day": 3, "dayName": "T3", "start": "06:45", "end": "10:05", "startMin": 405, "endMin": 605, "place": "D9-402", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "IT2022", "courseName": "Thống kê ứng dụng và quy hoạch thực nghiệm", "classId": "178820", "type": "LT+BT", "notes": "Khoa học máy tính -K70C", "credit": 3, "slot": 7, "day": 2, "dayName": "T2", "start": "16:00", "end": "17:30", "startMin": 960, "endMin": 1050, "place": "D9-402", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "IT2022", "courseName": "Thống kê ứng dụng và quy hoạch thực nghiệm", "classId": "178820", "type": "LT+BT", "notes": "Khoa học máy tính -K70C", "credit": 3, "slot": 7, "day": 4, "dayName": "T4", "start": "12:30", "end": "14:00", "startMin": 750, "endMin": 840, "place": "D9-402", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "PE1025", "courseName": "Pickleball", "classId": "773880", "type": "LT+BT", "notes": "Pickleball-Lớp 11C", "credit": 1, "slot": 6, "day": 3, "dayName": "T3", "start": "15:30", "end": "16:30", "startMin": 930, "endMin": 990, "place": "sanPic1", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "EM1010", "courseName": "Quản trị học đại cương", "classId": "180634", "type": "LT+BT", "notes": "(Blend)-Bổ trợ-K69C", "credit": 2, "slot": 1, "day": 2, "dayName": "T2", "start": "12:30", "end": "14:55", "startMin": 750, "endMin": 895, "place": "TC-301", "weeks": [22, 26, 28, 30, 33, 35, 37, 39], "weeksText": "22, 26, 28, 30, 33, 35, 37, 39"}], "notes": ["Không có SSH1121 (KTCT); chọn IT2022 178820 (Nguyễn Linh Giang 5.0★) + EM1010 180634 + PE 773880 + core; 19 TC.", "GV đánh giá cao: IT3040 178808 Nguyễn Tiến Thành (4.1★), IT3070 178826 Phạm Đăng Hải (4.0★), IT3170 178806 Đinh Viết Sang (5.0★), IT2030 178829 Lê Đức Trung (5.0★); IT3080 178827 Nguyễn Thị Thu Giang chưa có review; EM1010 (Nguyễn Thị Thanh Dần 5.0★); PE (pool Trần Huy Quang 5.0★).", "3 ngày liền T2–T3–T4, maxGap 255′ (T2 tuần 40: TN IT3080 kết thúc 11:45 → IT2022 16:00), tổng nghỉ 610′; có 2 buổi 06:45: IT3040 178808 T4 06:45–08:15, IT2030 178829 T3 06:45–10:05.", "Phương án IT3090 thay IT2022 (vẫn không KTCT, GV cao, 19 TC): IT3090 178803 Nguyễn Hồng Phương 5.0★ + IT3080 178812 Bùi Trọng Tùng 4.6★ + IT3170 178806 5.0★ + IT2030 178823 (chưa phân công) + IT3040 178808 4.1★ + IT3070 178826 4.0★; 3 ngày T2, T4, T6, maxGap 255′, tổng nghỉ 515′.", "Không chọn cả IT2022 + IT3090 cùng lúc: không xếp được 3 ngày. IT2022/IT3090 hiện không có lớp trên ĐKTC live (chỉ có TKB dự kiến).", "Lớp IT2022/IT3090 lấy từ file TKB dự kiến 04.12.2026 (Google Sheet); API ĐKTC hiện chưa trả lớp 2 môn này.", "Tất cả lớp đều có Mã_QL = CT Chuẩn trong TKB dự kiến 04.12.2026 (không xét Khóa; một số lớp ghi chú “Kỹ thuật máy tính-K70C/K70S” vẫn là CT Chuẩn).", "Độ nghỉ giữa buổi được tính theo TUẦN THỰC TẾ: TN chỉ học vài tuần nên tuần nào TN không học thì không tính buổi TN; đã kiểm tra mọi tuần (kể cả tuần chỉ có 1–2 buổi) — mọi buổi trong tuần cách nhau tối thiểu 10′ và khoảng chờ lớn nhất trong mọi tuần là 255′."]}, {"id": "D", "title": "Phương án D — A + IT2022 + GV đánh giá cao — 3 ngày liền T2–T4, 21 TC", "short": "D — A + IT2022 (21 TC)", "status": "ok", "days": ["T2", "T3", "T4"], "dayNums": [2, 3, 4], "consecutive": true, "c645": 2, "maxGap": 255, "totalGap": 750, "spanMinutes": 1860, "credits": 21, "classes": [{"code": "IT3040", "courseName": "Kỹ thuật lập trình", "classId": "178808", "type": "LT+BT", "notes": "Khoa học máy tính-K70S", "credit": 2, "slot": 2, "sessions": [{"day": 4, "dayName": "T4", "start": "06:45", "end": "08:15", "place": "D9-101", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}]}, {"code": "IT3040", "courseName": "Kỹ thuật lập trình", "classId": "774623", "type": "TN", "notes": "IT3040-CT Chuẩn K70-N11", "credit": 2, "slot": 2, "sessions": [{"day": 4, "dayName": "T4", "start": "09:15", "end": "11:45", "place": "B1-204", "weeks": [30, 33, 35, 37, 39], "weeksText": "30, 33, 35, 37, 39"}]}, {"code": "IT3070", "courseName": "NGUYÊN LÝ HỆ ĐIỀU HÀNH", "classId": "178826", "type": "LT+BT", "notes": "Kỹ thuật máy tính-K70C", "credit": 3, "slot": 3, "sessions": [{"day": 4, "dayName": "T4", "start": "14:10", "end": "17:30", "place": "D9-101", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}]}, {"code": "IT3080", "courseName": "MẠNG MÁY TÍNH", "classId": "178827", "type": "LT+BT", "notes": "Kỹ thuật máy tính-K70C", "credit": 3, "slot": 4, "sessions": [{"day": 3, "dayName": "T3", "start": "12:30", "end": "14:55", "place": "D9-105", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}]}, {"code": "IT3080", "courseName": "MẠNG MÁY TÍNH", "classId": "774637", "type": "TN", "notes": "IT3080-CT chuẩn-N12", "credit": 3, "slot": 4, "sessions": [{"day": 4, "dayName": "T4", "start": "09:15", "end": "11:45", "place": "B1-405", "weeks": [31, 34, 36, 38, 40], "weeksText": "31, 34, 36, 38, 40"}]}, {"code": "IT3170", "courseName": "Thuật toán ứng dụng", "classId": "178807", "type": "LT+BT", "notes": "KH máy tính - KT máy tính-K70S", "credit": 2, "slot": 1, "sessions": [{"day": 2, "dayName": "T2", "start": "10:15", "end": "11:45", "place": "D9-101", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}]}, {"code": "IT3170", "courseName": "Thuật toán ứng dụng", "classId": "774650", "type": "TN", "notes": "IT3170-CT Chuẩn K70-N01", "credit": 2, "slot": 1, "sessions": [{"day": 2, "dayName": "T2", "start": "12:30", "end": "15:00", "place": "B1-208", "weeks": [29, 31, 34, 36, 38], "weeksText": "29, 31, 34, 36, 38"}]}, {"code": "IT2030", "courseName": "Technical Writing and Presentation", "classId": "178829", "type": "LT+BT", "notes": "Kỹ thuật máy tính-K70S", "credit": 3, "slot": 5, "sessions": [{"day": 3, "dayName": "T3", "start": "06:45", "end": "10:05", "place": "D9-402", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}]}, {"code": "IT2022", "courseName": "Thống kê ứng dụng và quy hoạch thực nghiệm", "classId": "178820", "type": "LT+BT", "notes": "Khoa học máy tính -K70C", "credit": 3, "slot": 7, "sessions": [{"day": 2, "dayName": "T2", "start": "16:00", "end": "17:30", "place": "D9-402", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"day": 4, "dayName": "T4", "start": "12:30", "end": "14:00", "place": "D9-402", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}]}, {"code": "SSH1121", "courseName": "Kinh tế chính trị Mác - Lênin", "classId": "180735", "type": "BT", "notes": "Khối kiến thức LLCT-K69C", "credit": 2, "slot": 7, "sessions": [{"day": 3, "dayName": "T3", "start": "15:05", "end": "17:30", "place": "D9-201", "weeks": [25, 27, 29, 31, 34, 36, 38, 40], "weeksText": "25, 27, 29, 31, 34, 36, 38, 40"}, {"day": 3, "dayName": "T3", "start": "15:05", "end": "17:30", "place": "D9-201", "weeks": [22, 26, 28, 30, 33, 35, 37, 39], "weeksText": "22, 26, 28, 30, 33, 35, 37, 39"}]}, {"code": "PE1025", "courseName": "Pickleball", "classId": "773872", "type": "LT+BT", "notes": "Pickleball-Lớp 03S", "credit": 1, "slot": 6, "sessions": [{"day": 2, "dayName": "T2", "start": "08:00", "end": "09:00", "place": "sanPic1", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}]}, {"code": "EM1010", "courseName": "Quản trị học đại cương", "classId": "180634", "type": "LT+BT", "notes": "(Blend)-Bổ trợ-K69C", "credit": 2, "slot": 1, "sessions": [{"day": 2, "dayName": "T2", "start": "12:30", "end": "14:55", "place": "TC-301", "weeks": [22, 26, 28, 30, 33, 35, 37, 39], "weeksText": "22, 26, 28, 30, 33, 35, 37, 39"}]}], "sessions": [{"code": "IT3040", "courseName": "Kỹ thuật lập trình", "classId": "178808", "type": "LT+BT", "notes": "Khoa học máy tính-K70S", "credit": 2, "slot": 2, "day": 4, "dayName": "T4", "start": "06:45", "end": "08:15", "startMin": 405, "endMin": 495, "place": "D9-101", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "IT3040", "courseName": "Kỹ thuật lập trình", "classId": "774623", "type": "TN", "notes": "IT3040-CT Chuẩn K70-N11", "credit": 2, "slot": 2, "day": 4, "dayName": "T4", "start": "09:15", "end": "11:45", "startMin": 555, "endMin": 705, "place": "B1-204", "weeks": [30, 33, 35, 37, 39], "weeksText": "30, 33, 35, 37, 39"}, {"code": "IT3070", "courseName": "NGUYÊN LÝ HỆ ĐIỀU HÀNH", "classId": "178826", "type": "LT+BT", "notes": "Kỹ thuật máy tính-K70C", "credit": 3, "slot": 3, "day": 4, "dayName": "T4", "start": "14:10", "end": "17:30", "startMin": 850, "endMin": 1050, "place": "D9-101", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "IT3080", "courseName": "MẠNG MÁY TÍNH", "classId": "178827", "type": "LT+BT", "notes": "Kỹ thuật máy tính-K70C", "credit": 3, "slot": 4, "day": 3, "dayName": "T3", "start": "12:30", "end": "14:55", "startMin": 750, "endMin": 895, "place": "D9-105", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "IT3080", "courseName": "MẠNG MÁY TÍNH", "classId": "774637", "type": "TN", "notes": "IT3080-CT chuẩn-N12", "credit": 3, "slot": 4, "day": 4, "dayName": "T4", "start": "09:15", "end": "11:45", "startMin": 555, "endMin": 705, "place": "B1-405", "weeks": [31, 34, 36, 38, 40], "weeksText": "31, 34, 36, 38, 40"}, {"code": "IT3170", "courseName": "Thuật toán ứng dụng", "classId": "178807", "type": "LT+BT", "notes": "KH máy tính - KT máy tính-K70S", "credit": 2, "slot": 1, "day": 2, "dayName": "T2", "start": "10:15", "end": "11:45", "startMin": 615, "endMin": 705, "place": "D9-101", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "IT3170", "courseName": "Thuật toán ứng dụng", "classId": "774650", "type": "TN", "notes": "IT3170-CT Chuẩn K70-N01", "credit": 2, "slot": 1, "day": 2, "dayName": "T2", "start": "12:30", "end": "15:00", "startMin": 750, "endMin": 900, "place": "B1-208", "weeks": [29, 31, 34, 36, 38], "weeksText": "29, 31, 34, 36, 38"}, {"code": "IT2030", "courseName": "Technical Writing and Presentation", "classId": "178829", "type": "LT+BT", "notes": "Kỹ thuật máy tính-K70S", "credit": 3, "slot": 5, "day": 3, "dayName": "T3", "start": "06:45", "end": "10:05", "startMin": 405, "endMin": 605, "place": "D9-402", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "IT2022", "courseName": "Thống kê ứng dụng và quy hoạch thực nghiệm", "classId": "178820", "type": "LT+BT", "notes": "Khoa học máy tính -K70C", "credit": 3, "slot": 7, "day": 2, "dayName": "T2", "start": "16:00", "end": "17:30", "startMin": 960, "endMin": 1050, "place": "D9-402", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "IT2022", "courseName": "Thống kê ứng dụng và quy hoạch thực nghiệm", "classId": "178820", "type": "LT+BT", "notes": "Khoa học máy tính -K70C", "credit": 3, "slot": 7, "day": 4, "dayName": "T4", "start": "12:30", "end": "14:00", "startMin": 750, "endMin": 840, "place": "D9-402", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "SSH1121", "courseName": "Kinh tế chính trị Mác - Lênin", "classId": "180735", "type": "BT", "notes": "Khối kiến thức LLCT-K69C", "credit": 2, "slot": 7, "day": 3, "dayName": "T3", "start": "15:05", "end": "17:30", "startMin": 905, "endMin": 1050, "place": "D9-201", "weeks": [25, 27, 29, 31, 34, 36, 38, 40], "weeksText": "25, 27, 29, 31, 34, 36, 38, 40"}, {"code": "SSH1121", "courseName": "Kinh tế chính trị Mác - Lênin", "classId": "180735", "type": "BT", "notes": "Khối kiến thức LLCT-K69C", "credit": 2, "slot": 7, "day": 3, "dayName": "T3", "start": "15:05", "end": "17:30", "startMin": 905, "endMin": 1050, "place": "D9-201", "weeks": [22, 26, 28, 30, 33, 35, 37, 39], "weeksText": "22, 26, 28, 30, 33, 35, 37, 39"}, {"code": "PE1025", "courseName": "Pickleball", "classId": "773872", "type": "LT+BT", "notes": "Pickleball-Lớp 03S", "credit": 1, "slot": 6, "day": 2, "dayName": "T2", "start": "08:00", "end": "09:00", "startMin": 480, "endMin": 540, "place": "sanPic1", "weeks": [22, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], "weeksText": "22, 25-31, 33-40"}, {"code": "EM1010", "courseName": "Quản trị học đại cương", "classId": "180634", "type": "LT+BT", "notes": "(Blend)-Bổ trợ-K69C", "credit": 2, "slot": 1, "day": 2, "dayName": "T2", "start": "12:30", "end": "14:55", "startMin": 750, "endMin": 895, "place": "TC-301", "weeks": [22, 26, 28, 30, 33, 35, 37, 39], "weeksText": "22, 26, 28, 30, 33, 35, 37, 39"}], "notes": ["Thêm IT2022 178820 (Nguyễn Linh Giang 5.0★) vào đủ bộ môn của A, không bỏ môn nào: core + SSH1121 + EM1010 + PE1025 + IT2022; 21 TC.", "GV đánh giá cao: IT3040 178808 Nguyễn Tiến Thành (4.1★), IT3070 178826 Phạm Đăng Hải (4.0★), IT3170 178807 Phạm Quang Dũng (5.0★), IT2030 178829 Lê Đức Trung (5.0★), IT2022 178820 Nguyễn Linh Giang (5.0★); IT3080 178827 Nguyễn Thị Thu Giang chưa có review; SSH1121 180735 (GV phụ trách Ngô Quế Lân 5.0★); EM1010 180634 (Nguyễn Thị Thanh Dần 5.0★); PE 773872 (pool Trần Huy Quang 5.0★).", "3 ngày liền T2–T3–T4, maxGap 255′ (T2 tuần 40: TN IT3080 kết thúc 11:45 → IT2022 16:00), tổng nghỉ 750′; có 2 buổi 06:45: IT3040 178808 T4 06:45–08:15, IT2030 178829 T3 06:45–10:05.", "Phương án thay IT3090 (vẫn đủ bộ môn A, 21 TC, GV cao): IT3090 178803 Nguyễn Hồng Phương 5.0★ + IT3080 178812 Bùi Trọng Tùng 4.6★ + IT3170 178806 5.0★ + IT2030 178823 (chưa phân công) + IT3040 178808 4.1★ + IT3070 178826 4.0★; 3 ngày T2, T4, T6, maxGap 255′, tổng nghỉ 520′.", "IT2022/IT3090 hiện không có lớp trên ĐKTC live (chỉ có TKB dự kiến); các lớp còn lại status 8, còn chỗ.", "Lớp IT2022/IT3090 lấy từ file TKB dự kiến 04.12.2026 (Google Sheet); API ĐKTC hiện chưa trả lớp 2 môn này.", "SSH1121 CT Chuẩn: API ĐKTC chỉ trả lớp BT (classId đăng ký); lớp LT tương ứng nằm ở relatedClassId và học tuần xen kẽ cùng giờ/phòng — lịch đã tính cả hai (BT 180735 ↔ LT 180734).", "Tất cả lớp đều có Mã_QL = CT Chuẩn trong TKB dự kiến 04.12.2026 (không xét Khóa; một số lớp ghi chú “Kỹ thuật máy tính-K70C/K70S” vẫn là CT Chuẩn).", "Độ nghỉ giữa buổi được tính theo TUẦN THỰC TẾ: TN chỉ học vài tuần nên tuần nào TN không học thì không tính buổi TN; đã kiểm tra mọi tuần (kể cả tuần chỉ có 1–2 buổi) — mọi buổi trong tuần cách nhau tối thiểu 10′ và khoảng chờ lớn nhất trong mọi tuần là 255′."]}], "dayOrder": [2, 3, 4, 5, 6, 7, 8], "dayNames": {"2": "T2", "3": "T3", "4": "T4", "5": "T5", "6": "T6", "7": "T7", "8": "CN"}, "slots": {"1": {"light": "#257de0", "dark": "#338ced", "label": "IT3170"}, "2": {"light": "#f47230", "dark": "#e76624", "label": "IT3040"}, "3": {"light": "#00b894", "dark": "#00a888", "label": "IT3070"}, "4": {"light": "#f2a600", "dark": "#d28e05", "label": "IT3080"}, "5": {"light": "#ee7fac", "dark": "#e24d8b", "label": "IT2030"}, "6": {"light": "#008a17", "dark": "#0aac23", "label": "Thể chất"}, "7": {"light": "#6a4ce2", "dark": "#9887ef", "label": "Bổ trợ 2 (SSH1121 / IT2022 / IT3090)"}}}</script>
+<script>
+(() => {
+  'use strict';
+  const DATA = JSON.parse(document.getElementById('data').textContent);
+  const START_MIN = 360;   // 06:00
+  const END_MIN = 1080;    // 18:00
+  const HOUR_H = 48;       // px per hour (576px total)
+  const pxPerMin = HOUR_H / 60;
+
+  const el = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  };
+  const colorOf = (slot) => `var(--series-${slot})`;
+
+  // ---------- Theme toggle ----------
+  const themeBtn = document.getElementById('themeBtn');
+  try {
+    const saved = localStorage.getItem('lichhoc-theme');
+    if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+  } catch (_) {}
+  themeBtn.addEventListener('click', () => {
+    const cur = document.documentElement.dataset.theme;
+    const isDark = cur ? cur === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const next = isDark ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('lichhoc-theme', next); } catch (_) {}
+  });
+
+  document.getElementById('meta').textContent = `Cập nhật: ${DATA.generatedAt} · Học kỳ ${DATA.semester}`;
+
+  // ---------- Summary cards ----------
+  const summaryEl = document.getElementById('summary');
+  function summaryCard(title, html) {
+    const c = el('div', 'card');
+    c.appendChild(el('div', 'sum-title', title));
+    const d = el('div', 'sum-text');
+    d.innerHTML = html;
+    c.appendChild(d);
+    summaryEl.appendChild(c);
+  }
+  summaryCard('Ràng buộc', 'Chỉ lớp <b>CT Chuẩn</b> · <b>tất cả phương án đúng 3 ngày</b> · nghỉ tính theo tuần thực tế · A = lịch đẹp + GV đánh giá cao; B = không 06:45; C = không KTCT + chọn IT2022/IT3090; D = A + thêm IT2022/IT3090, không bỏ môn nào.');
+  summaryCard('Còn lớp? (live 23-24/12)', '<b>SSH1121</b>: 57 lớp CT Chuẩn status 8, 55 còn chỗ; lớp 180735 còn 29/50, 180755 còn 38/50. Các lớp live trong A/B/D và core của C đều status 8, còn chỗ.<br><b>IT2022 / IT3090</b>: <span class="pill bad">không có lớp trên ĐKTC live</span> (chỉ có TKB dự kiến: IT2022 3 lớp, IT3090 2 lớp) → các tab dùng 2 môn này chỉ tham khảo khi môn xuất hiện.');
+  const scA = DATA.scenarios.find(s => s.id === 'A');
+  if (scA && scA.status === 'ok') {
+    summaryCard('Phương án A — Lịch đẹp, 1 buổi 06:45, GV cao', `<span class="pill warn">3 ngày liền ${scA.days.join('–')}</span> <span class="pill warn">06:45: ${scA.c645} buổi</span><br>${scA.credits} TC · maxGap ${scA.maxGap}′ · tổng nghỉ ${scA.totalGap}′.<br><span style="color:var(--muted)">Giữ Lê Đức Trung 5.0★, Đinh Viết Sang 5.0★; IT3040 Vũ Đức Vượng 2.7★, IT3070 Ban Hà Bằng 3.0★, IT3080 chưa review.</span>`);
+  } else summaryCard('Phương án A', 'Không xếp được lịch thỏa ràng buộc.');
+  const scB = DATA.scenarios.find(s => s.id === 'B');
+  if (scB && scB.status === 'ok') {
+    summaryCard('Phương án B — 3 ngày, không có 06:45', `<span class="pill ok">3 ngày liền ${scB.days.join('–')}</span> <span class="pill ok">06:45: 0</span><br>${scB.credits} TC · maxGap ${scB.maxGap}′ · tổng nghỉ ${scB.totalGap}′.<br><span style="color:var(--muted)">Cùng bộ môn A nhưng né 06:45; IT3040 dùng 178809 Vũ Đức Vượng 2.7★.</span>`);
+  } else summaryCard('Phương án B', 'Không xếp được lịch thỏa ràng buộc.');
+  const scC = DATA.scenarios.find(s => s.id === 'C');
+  if (scC && scC.status === 'ok') {
+    summaryCard('Phương án C — Không KTCT + IT2022 + GV cao', `<span class="pill warn">${scC.days.length} ngày ${scC.days.join('–')}</span> <span class="pill warn">06:45: ${scC.c645} buổi</span><br>${scC.credits} TC · maxGap ${scC.maxGap}′ · tổng nghỉ ${scC.totalGap}′.<br><span style="color:var(--muted)">GV cao: Nguyễn Tiến Thành 4.1★, Phạm Đăng Hải 4.0★, Đinh Viết Sang 5.0★, Lê Đức Trung 5.0★, Nguyễn Linh Giang 5.0★; IT3080 chưa review. IT2022 chưa có lớp live; thay IT3090 được (ghi chú).</span>`);
+  } else summaryCard('Phương án C', 'Không xếp được lịch thỏa ràng buộc.');
+  const scD = DATA.scenarios.find(s => s.id === 'D');
+  if (scD && scD.status === 'ok') {
+    summaryCard('Phương án D — A + IT2022 + GV cao (không bỏ môn)', `<span class="pill warn">${scD.days.length} ngày ${scD.days.join('–')}</span> <span class="pill warn">06:45: ${scD.c645} buổi</span><br>${scD.credits} TC · maxGap ${scD.maxGap}′ · tổng nghỉ ${scD.totalGap}′.<br><span style="color:var(--muted)">Thêm IT2022 178820 Nguyễn Linh Giang 5.0★ vào đủ bộ môn A; GV cao: Nguyễn Tiến Thành 4.1★, Phạm Đăng Hải 4.0★, Phạm Quang Dũng 5.0★, Lê Đức Trung 5.0★. IT2022 chưa có lớp live; thay IT3090 có trong ghi chú.</span>`);
+  } else summaryCard('Phương án D', 'Không xếp được lịch thỏa ràng buộc.');
+
+  // ---------- Tabs ----------
+  const tabsEl = document.getElementById('tabs');
+  const panelEl = document.getElementById('panel');
+  const firstOk = DATA.scenarios.find(s => s.status === 'ok') || DATA.scenarios[0];
+  let activeId = firstOk && firstOk.id;
+  const tabBtns = [];
+  DATA.scenarios.forEach(sc => {
+    const b = el('button', 'tab');
+    b.type = 'button';
+    b.setAttribute('role', 'tab');
+    b.dataset.id = sc.id;
+    b.appendChild(el('span', null, sc.short));
+    const st = sc.status === 'ok' ? `${sc.days.length} ngày · 06:45: ${sc.c645}` : (sc.status === 'pending' ? 'chờ dữ liệu' : 'không khả thi');
+    b.appendChild(el('span', 't-sub', st));
+    b.addEventListener('click', () => select(sc.id));
+    tabsEl.appendChild(b);
+    tabBtns.push(b);
+  });
+  function select(id) {
+    activeId = id;
+    tabBtns.forEach(b => b.setAttribute('aria-selected', b.dataset.id === id ? 'true' : 'false'));
+    renderScenario(DATA.scenarios.find(s => s.id === id));
+  }
+
+  // ---------- Tooltip ----------
+  const tooltip = document.getElementById('tooltip');
+  function showTip(ev, html) {
+    tooltip.innerHTML = html;
+    tooltip.style.display = 'block';
+    const r = ev.target.getBoundingClientRect ? ev.target.getBoundingClientRect() : { left: ev.clientX, top: ev.clientY, bottom: ev.clientY };
+    const tw = tooltip.offsetWidth || 300;
+    const th = tooltip.offsetHeight || 80;
+    let left = Math.min(window.innerWidth - tw - 8, Math.max(8, r.left + 10));
+    let top = r.bottom + 6;
+    if (top + th > window.innerHeight - 8) top = Math.max(8, r.top - th - 6);
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
+  }
+  function hideTip() { tooltip.style.display = 'none'; }
+  window.addEventListener('scroll', hideTip, true);
+
+  // ---------- Render ----------
+  function renderScenario(sc) {
+    panelEl.textContent = '';
+    if (!sc) return;
+    const h2 = el('h2', null, sc.title);
+    panelEl.appendChild(h2);
+
+    if (sc.status !== 'ok') {
+      const desc = el('p', 'desc', sc.status === 'pending' ? 'Chưa đủ dữ liệu để xếp lịch cho trường hợp này.' : 'Không tìm thấy tổ hợp lớp thỏa mãn các ràng buộc đã chọn.');
+      panelEl.appendChild(desc);
+      const box = el('div', 'notes warn pending');
+      const big = el('div', 'big', sc.status === 'pending' ? '⏳ Đang chờ dữ liệu lớp học phần' : '⚠️ Không khả thi');
+      box.appendChild(big);
+      const ul = el('ul');
+      (sc.notes || []).forEach(n => ul.appendChild(el('li', null, n)));
+      box.appendChild(ul);
+      panelEl.appendChild(box);
+      return;
+    }
+
+    const desc = el('p', 'desc', `Ngày đi học: ${sc.days.join(', ')} · ${sc.classes.length} lớp · ${sc.credits} tín chỉ.`);
+    panelEl.appendChild(desc);
+
+    // stats
+    const stats = el('div', 'stats');
+    function stat(label, value, sub) {
+      const d = el('div', 'stat');
+      d.appendChild(el('div', 'label', label));
+      d.appendChild(el('div', 'value', value));
+      if (sub) d.appendChild(el('div', 'subv', sub));
+      stats.appendChild(d);
+    }
+    stat('Số ngày đi học', String(sc.days.length), sc.days.join(', '));
+    stat('Buổi bắt đầu 06:45', String(sc.c645), sc.c645 ? 'có buổi 06:45 ⚠' : 'né sạch 06:45 ✓');
+    stat('Tổng tín chỉ', String(sc.credits), `${sc.classes.length} lớp học phần`);
+    stat('Nghỉ dài nhất (tuần thực tế)', `${sc.maxGap}′`, `tổng nghỉ tuần xấu nhất ${sc.totalGap}′`);
+    panelEl.appendChild(stats);
+
+    // notes
+    if (sc.notes && sc.notes.length) {
+      const hasWarn = sc.c645 > 0 || sc.maxGap > 45;
+      const box = el('div', 'notes' + (hasWarn ? ' warn' : ''));
+      box.appendChild(el('div', null, (hasWarn ? '⚠️ ' : 'ℹ️ ') + 'Ghi chú trường hợp này'));
+      const ul = el('ul');
+      sc.notes.forEach(n => ul.appendChild(el('li', null, n)));
+      box.appendChild(ul);
+      panelEl.appendChild(box);
+    }
+
+    // legend by course
+    const legend = el('div', 'legend');
+    const seenCodes = new Set();
+    for (const c of sc.classes) {
+      const key = c.slot === 7 ? 'SLOT7' : (c.code.startsWith('PE') ? 'PE' : c.code);
+      if (seenCodes.has(key)) continue;
+      seenCodes.add(key);
+      const item = el('span', 'legend-item');
+      const sw = el('span', 'swatch');
+      sw.style.background = colorOf(c.slot);
+      item.appendChild(sw);
+      const label = c.code.startsWith('PE')
+        ? `Thể chất — ${c.courseName}`
+        : `${c.code} — ${c.courseName}`;
+      item.appendChild(el('span', null, label));
+      legend.appendChild(item);
+    }
+    panelEl.appendChild(legend);
+
+    // timetable grid
+    const tt = el('div', 'timetable');
+    const wrap = el('div', 'grid-wrap');
+    const grid = el('div', 'grid');
+    grid.setAttribute('role', 'table');
+    grid.setAttribute('aria-label', 'Thời khóa biểu tuần');
+    grid.appendChild(el('div', 'corner', ''));
+    const dayNums = DATA.dayOrder; // [2..8]
+    const dayMap = {};
+    dayNums.forEach(d => {
+      dayMap[d] = sc.sessions.filter(s => s.day === d);
+      const head = el('div', 'day-head' + (dayMap[d].length ? ' used' : ''), DATA.dayNames[String(d)]);
+      head.appendChild(el('span', 'cnt', dayMap[d].length ? `${dayMap[d].length} buổi` : '—'));
+      grid.appendChild(head);
+    });
+    // time column
+    const tcol = el('div', 'time-col');
+    for (let m = START_MIN; m <= END_MIN; m += 60) {
+      const lab = el('div', 'hour-label', `${String(m / 60).padStart(2, '0')}:00`);
+      lab.style.top = `${(m - START_MIN) * pxPerMin}px`;
+      tcol.appendChild(lab);
+    }
+    grid.appendChild(tcol);
+    // day columns
+    dayNums.forEach(d => {
+      const col = el('div', 'day-col' + (dayMap[d].length ? ' used' : ''));
+      dayMap[d].forEach(s => {
+        const ev = el('div', 'ev' + (s.start === '06:45' ? ' warn645' : ''));
+        ev.tabIndex = 0;
+        ev.style.setProperty('--ev-color', colorOf(s.slot));
+        const top = (s.startMin - START_MIN) * pxPerMin;
+        const height = Math.max(24, (s.endMin - s.startMin) * pxPerMin - 2);
+        ev.style.top = `${top}px`;
+        ev.style.height = `${height}px`;
+        const c1 = el('div');
+        c1.appendChild(el('span', 'code', s.code));
+        if (s.place) c1.appendChild(el('span', 'room', s.place));
+        ev.appendChild(c1);
+        if (height >= 38) {
+          ev.appendChild(el('div', 'meta', `${s.classId} · ${s.type}`));
+        }
+        if (s.start === '06:45') {
+          ev.appendChild(el('div', 'warn-badge', '⚠ 06:45'));
+        }
+        const tipHtml = `
+          <div class="tt-title">${escapeHtml(s.courseName || s.code)}</div>
+          <div class="tt-row">Mã HP: <b>${escapeHtml(s.code)}</b> · Lớp: <b>${escapeHtml(s.classId)}</b> · ${escapeHtml(s.type)}</div>
+          <div class="tt-row">${escapeHtml(s.dayName)} ${escapeHtml(s.start)}–${escapeHtml(s.end)} · ${escapeHtml(s.place || '—')}</div>
+          <div class="tt-row">Tuần: ${escapeHtml(s.weeksText || '—')}</div>
+          <div class="tt-row">Ghi chú: ${escapeHtml(s.notes || '—')}</div>
+          ${s.start === '06:45' ? '<div class="tt-row" style="color:var(--critical);font-weight:700">⚠ Bắt đầu 06:45</div>' : ''}`;
+        ev.setAttribute('aria-label', `${s.code} lớp ${s.classId}, ${s.dayName} ${s.start} đến ${s.end}, phòng ${s.place}`);
+        ev.addEventListener('mouseenter', e => showTip(e, tipHtml));
+        ev.addEventListener('mouseleave', hideTip);
+        ev.addEventListener('focus', e => showTip(e, tipHtml));
+        ev.addEventListener('blur', hideTip);
+        col.appendChild(ev);
+      });
+      grid.appendChild(col);
+    });
+    wrap.appendChild(grid);
+    tt.appendChild(wrap);
+    panelEl.appendChild(tt);
+
+    // class table
+    const table = el('table', 'classes');
+    const thead = el('thead');
+    const trh = el('tr');
+    ['Học phần', 'Mã lớp', 'Loại', 'Ghi chú', 'Lịch & tuần', 'TC'].forEach(h => {
+      const th = el('th', null, h);
+      trh.appendChild(th);
+    });
+    thead.appendChild(trh);
+    table.appendChild(thead);
+    const tbody = el('tbody');
+    sc.classes.forEach(c => {
+      const tr = el('tr');
+      const td1 = el('td');
+      const sw = el('span', 'swatch');
+      sw.style.background = colorOf(c.slot);
+      sw.style.marginRight = '6px';
+      td1.appendChild(sw);
+      td1.appendChild(el('span', null, `${c.code} — ${c.courseName}`));
+      if (c.credit) td1.appendChild(el('div', 'wk', `${c.credit} TC`));
+      tr.appendChild(td1);
+      tr.appendChild(el('td', null, c.classId));
+      tr.appendChild(el('td', null, c.type));
+      tr.appendChild(el('td', null, c.notes || ''));
+      const tdSch = el('td');
+      c.sessions.forEach(s => {
+        const line = el('div', 'schline');
+        line.appendChild(el('span', null, `${s.dayName} ${s.start}–${s.end} · ${s.place || '—'}`));
+        if (s.start === '06:45') line.appendChild(el('span', 'wnote', ' ⚠ 06:45'));
+        tdSch.appendChild(line);
+        tdSch.appendChild(el('div', 'wk', `Tuần ${s.weeksText || '—'}`));
+      });
+      tr.appendChild(tdSch);
+      tr.appendChild(el('td', null, c.credit ? String(c.credit) : ''));
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    panelEl.appendChild(table);
+  }
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  }
+
+  select(activeId);
+})();
+</script>
+</body>
+</html>
